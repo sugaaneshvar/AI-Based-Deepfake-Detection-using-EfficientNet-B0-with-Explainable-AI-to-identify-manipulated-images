@@ -1,0 +1,48 @@
+project:
+  title: "AI-Based Deepfake Detection in Images and Videos Using Face-Focused EfficientNet-B0 with Explainable Analysis"
+  seed: 42
+  device: "auto"
+
+data:
+  train_manifest: "data/manifests/train.csv"
+  val_manifest: "data/manifests/train.csv"
+  test_manifest: "data/manifests/train.csv"
+  image_size: 224
+  sequence_length: 8
+  frame_stride: 5
+  face_detector: "mtcnn"
+  face_margin: 0.25
+
+model:
+  spatial_backbone: "efficientnet_b0"
+  pretrained: true
+  embedding_dim: 256
+  use_frequency_branch: true
+  use_artifact_branch: true
+  use_temporal: false
+  temporal_type: "gru"
+  temporal_hidden: 256
+  dropout: 0.25
+
+training:
+  epochs: 3
+  batch_size: 8
+  num_workers: 0
+  lr: 0.0001
+  weight_decay: 0.0001
+  focal_gamma: 2.0
+  label_smoothing: 0.03
+  mixup_alpha: 0.0
+  early_stopping_patience: 2
+  checkpoint_dir: "checkpoints"
+
+evaluation:
+  threshold: 0.5
+  robustness:
+    blur: true
+    jpeg_quality: 50
+    noise_std: 0.03
+
+inference:
+  checkpoint: "checkpoints/best_model.pt"
+  output_dir: "outputs"

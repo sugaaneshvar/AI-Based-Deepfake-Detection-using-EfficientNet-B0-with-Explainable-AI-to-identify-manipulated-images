@@ -1,0 +1,13 @@
+torch
+torchvision
+opencv-python
+numpy
+pillow
+pyyaml
+tqdm
+scikit-learn
+matplotlib
+seaborn
+streamlit
+facenet-pytorch
+onnx
